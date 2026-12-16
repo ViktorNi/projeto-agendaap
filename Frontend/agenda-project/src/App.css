@@ -1,184 +1,457 @@
-.counter {
-  font-size: 16px;
-  padding: 5px 10px;
-  border-radius: 5px;
-  color: var(--accent);
-  background: var(--accent-bg);
-  border: 2px solid transparent;
-  transition: border-color 0.3s;
-  margin-bottom: 24px;
+/*
+  MOBILE FIRST
+  Os estilos "soltos" (fora de media query) são para celular.
+  Telas maiores são tratadas com @media (min-width: ...), adicionando ajustes por cima.
+*/
 
-  &:hover {
-    border-color: var(--accent-border);
-  }
-  &:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
-}
-
-.hero {
-  position: relative;
-
-  .base,
-  .framework,
-  .vite {
-    inset-inline: 0;
-    margin: 0 auto;
-  }
-
-  .base {
-    width: 170px;
-    position: relative;
-    z-index: 0;
-  }
-
-  .framework,
-  .vite {
-    position: absolute;
-  }
-
-  .framework {
-    z-index: 1;
-    top: 34px;
-    height: 28px;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
-      scale(1.4);
-  }
-
-  .vite {
-    z-index: 0;
-    top: 107px;
-    height: 26px;
-    width: auto;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
-      scale(0.8);
-  }
-}
-
-#center {
+.app {
   display: flex;
   flex-direction: column;
-  gap: 25px;
-  place-content: center;
-  place-items: center;
-  flex-grow: 1;
-
-  @media (max-width: 1024px) {
-    padding: 32px 20px 24px;
-    gap: 18px;
-  }
+  min-height: 100svh;
 }
 
-#next-steps {
+/* ---------- Cabeçalho fixo no topo ---------- */
+
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   display: flex;
-  border-top: 1px solid var(--border);
-  text-align: left;
-
-  & > div {
-    flex: 1 1 0;
-    padding: 32px;
-    @media (max-width: 1024px) {
-      padding: 24px 20px;
-    }
-  }
-
-  .icon {
-    margin-bottom: 16px;
-    width: 22px;
-    height: 22px;
-  }
-
-  @media (max-width: 1024px) {
-    flex-direction: column;
-    text-align: center;
-  }
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 56px;
+  padding: var(--space-2) var(--space-4);
+  padding-top: max(var(--space-2), env(safe-area-inset-top));
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
 }
 
-#docs {
-  border-right: 1px solid var(--border);
-
-  @media (max-width: 1024px) {
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-  }
+.marca {
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: var(--accent);
 }
 
-#next-steps ul {
-  list-style: none;
-  padding: 0;
+.data-hoje {
+  font-size: 0.875rem;
+  text-transform: capitalize;
+  text-align: right;
+}
+
+/* ---------- Conteúdo ---------- */
+
+.conteudo {
+  flex: 1;
   display: flex;
-  gap: 8px;
-  margin: 32px 0 0;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-4);
+  /* espaço para o botão flutuante não cobrir o último item */
+  padding-bottom: calc(96px + env(safe-area-inset-bottom));
+}
 
-  .logo {
-    height: 18px;
-  }
+.boas-vindas p {
+  margin-top: var(--space-1);
+}
 
-  a {
-    color: var(--text-h);
-    font-size: 16px;
-    border-radius: 6px;
-    background: var(--social-bg);
-    display: flex;
-    padding: 6px 12px;
-    align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    transition: box-shadow 0.3s;
+.lembrete {
+  padding: var(--space-4);
+  border-radius: var(--radius);
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  border-left-width: 4px;
+}
 
-    &:hover {
-      box-shadow: var(--shadow);
-    }
-    .button-icon {
-      height: 18px;
-      width: 18px;
-    }
-  }
+.lembrete-titulo {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--accent);
+}
 
-  @media (max-width: 1024px) {
-    margin-top: 20px;
-    flex-wrap: wrap;
-    justify-content: center;
+.lembrete-info {
+  margin-top: var(--space-1);
+  color: var(--text-h);
+}
 
-    li {
-      flex: 1 1 calc(50% - 8px);
-    }
+.colunas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
 
-    a {
-      width: 100%;
-      justify-content: center;
-      box-sizing: border-box;
-    }
+.cartao {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-4);
+  box-shadow: var(--shadow);
+}
+
+.cartao-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+/* No celular, o formulário fica escondido até a pessoa tocar em "Novo atendimento" */
+.cartao-formulario {
+  display: none;
+  scroll-margin-top: 72px;
+}
+
+.cartao-formulario.aberto {
+  display: block;
+}
+
+/* ---------- Formulário ---------- */
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  flex: 1;
+  min-width: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-h);
+}
+
+.opcional {
+  font-weight: 400;
+  color: var(--text);
+}
+
+/* No celular, data e horário ficam um embaixo do outro; lado a lado a partir de 400px */
+.linha {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+@media (min-width: 400px) {
+  .linha {
+    flex-direction: row;
   }
 }
 
-#spacer {
-  height: 88px;
-  border-top: 1px solid var(--border);
-  @media (max-width: 1024px) {
-    height: 48px;
-  }
+input,
+select,
+textarea,
+button {
+  font: inherit;
+  font-size: 1rem; /* nunca menor que 16px em campos: evita o zoom do iOS */
 }
 
-.ticks {
-  position: relative;
+input,
+select,
+textarea {
   width: 100%;
+  min-height: var(--touch);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--text-h);
+  font-weight: 400;
+}
 
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    top: -4.5px;
-    border: 5px solid transparent;
+textarea {
+  resize: vertical;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text);
+  opacity: 0.7;
+}
+
+/* focus-visible: anel de foco só aparece na navegação por teclado */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+  border-color: transparent;
+}
+
+.erro {
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--danger-bg);
+  color: var(--danger);
+  font-size: 0.875rem;
+}
+
+/* ---------- Botões ---------- */
+
+button {
+  cursor: pointer;
+  min-height: var(--touch);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-h);
+  font-weight: 500;
+  touch-action: manipulation; /* remove o atraso de toque duplo */
+  transition: background-color 0.15s, border-color 0.15s, transform 0.1s;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+@media (hover: hover) {
+  button:hover {
+    border-color: var(--accent-border);
+  }
+}
+
+.botao-principal {
+  width: 100%;
+  min-height: 48px;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.botao-sucesso {
+  color: var(--success);
+  border-color: var(--success);
+  background: var(--success-bg);
+}
+
+.botao-perigo {
+  color: var(--danger);
+  border-color: transparent;
+  background: var(--danger-bg);
+}
+
+.botao-fechar {
+  border-color: transparent;
+  background: none;
+  color: var(--text);
+}
+
+/* Botão flutuante (FAB) na zona do polegar, só no celular */
+.fab {
+  position: fixed;
+  left: var(--space-4);
+  right: var(--space-4);
+  bottom: calc(var(--space-4) + env(safe-area-inset-bottom));
+  z-index: 20;
+  min-height: 52px;
+  border-radius: 999px;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.link {
+  min-height: var(--touch);
+  border: none;
+  padding: 0;
+  background: none;
+  color: var(--accent);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+/* ---------- Lista de atendimentos ---------- */
+
+.vazio {
+  padding: var(--space-5) var(--space-2);
+  text-align: center;
+  font-size: 0.9375rem;
+}
+
+.dia + .dia {
+  margin-top: var(--space-5);
+}
+
+.dia h3 {
+  text-transform: capitalize;
+  color: var(--accent);
+  margin-bottom: var(--space-2);
+}
+
+.lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* No celular: horário + detalhes em cima, ações ocupando a largura toda embaixo */
+.atendimento {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    'hora detalhes'
+    'acoes acoes';
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--border);
+}
+
+.hora {
+  grid-area: hora;
+  font-family: var(--mono);
+  font-weight: 600;
+  color: var(--text-h);
+  padding-top: 1px;
+}
+
+.detalhes {
+  grid-area: detalhes;
+  min-width: 0;
+}
+
+.nome {
+  color: var(--text-h);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.servico,
+.observacao {
+  font-size: 0.875rem;
+}
+
+.telefone {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.observacao {
+  margin-top: var(--space-1);
+  font-style: italic;
+  overflow-wrap: anywhere;
+}
+
+.acoes {
+  grid-area: acoes;
+  display: flex;
+  gap: var(--space-2);
+}
+
+.acoes button {
+  flex: 1;
+  font-size: 0.875rem;
+}
+
+.historico {
+  margin-top: var(--space-5);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--border);
+}
+
+.atendimento.cancelado .nome {
+  text-decoration: line-through;
+}
+
+.atendimento.cancelado .detalhes,
+.atendimento.realizado .detalhes,
+.atendimento.cancelado .hora,
+.atendimento.realizado .hora {
+  opacity: 0.75;
+}
+
+.status {
+  display: inline-block;
+  padding: 0 var(--space-2);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+
+.status-realizado {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.status-cancelado {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+/* ---------- Tablet (≥ 600px) ---------- */
+
+@media (min-width: 600px) {
+  .conteudo {
+    padding: var(--space-5);
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
   }
 
-  &::before {
-    left: 0;
-    border-left-color: var(--border);
+  .cartao {
+    padding: var(--space-5);
   }
-  &::after {
-    right: 0;
-    border-right-color: var(--border);
+
+  /* Ações voltam para a direita, ao lado dos detalhes */
+  .atendimento {
+    grid-template-columns: 56px 1fr auto;
+    grid-template-areas: 'hora detalhes acoes';
+    align-items: center;
+  }
+
+  .acoes button {
+    flex: none;
+  }
+
+  .fab {
+    left: auto;
+    right: var(--space-5);
+    padding-inline: var(--space-5);
+  }
+}
+
+/* ---------- Desktop (≥ 960px): duas colunas, formulário sempre visível ---------- */
+
+@media (min-width: 960px) {
+  .topo {
+    padding-inline: var(--space-5);
+  }
+
+  .conteudo {
+    gap: var(--space-5);
+    padding-bottom: var(--space-6);
+  }
+
+  .colunas {
+    display: grid;
+    grid-template-columns: minmax(300px, 1fr) 2fr;
+    gap: var(--space-5);
+    align-items: start;
+  }
+
+  .cartao-formulario {
+    display: block;
+    position: sticky;
+    top: 80px;
+  }
+
+  .fab,
+  .botao-fechar {
+    display: none;
   }
 }
