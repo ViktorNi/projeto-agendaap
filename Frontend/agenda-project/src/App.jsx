@@ -201,6 +201,7 @@ function App() {
           </p>
         </section>
 
+
         {/* Lembrete do próximo atendimento: resolve o problema de esquecer horários */}
         {proximo && (
           <section className="lembrete" aria-live="polite">
